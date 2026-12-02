@@ -1,0 +1,61 @@
+
+
+const debounce = (func, delay)=>{
+let timer
+
+  return function (...args){
+    clearTimeout(timer)
+    timer=setTimeout(()=>{
+      func.apply(this,args)
+    },delay)
+  
+  }
+  
+}
+
+const search=debounce((val)=> console.log("print",val), 1000 )
+
+search("dfdfdf")
+
+search("dfdfdf")
+
+search("dfdfdfcc")
+
+
+
+
+
+
+
+
+//Throttle
+
+
+const throttle=(func, delay)=>{
+  let inThrottle=false
+
+   return function(...args){
+      if(inThrottle) return
+     inThrottle=true
+     setTimeout(()=>{
+     func.apply(this,args)  
+       inThrottle=false
+     },delay)
+   }
+  
+}
+
+const logMessage=(val)=>{
+  console.log("this val",val)
+}
+
+const handleRapid=throttle(logMessage,1000)
+
+let intervalCount=0
+const rapidCall= setInterval(()=>{
+  handleRapid("li")
+  if(++intervalCount >=20) clearInterval(rapidCall)
+},100)
+
+
+
