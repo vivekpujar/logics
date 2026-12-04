@@ -1,0 +1,19 @@
+
+
+let numbers=[1,2,3,4,5,6,7]
+const n=numbers.length
+const k=3
+
+let res=[]
+for(let i=0; i< k; i++){
+  let last = numbers[n-1]
+  for(let j=n-1; j>0; j--){
+    numbers[j]=numbers[j-1]
+  }
+
+  numbers[0]=last
+  
+}
+
+
+console.log(numbers)
